@@ -34,11 +34,13 @@ public class JwtService {
     }
 
     public Long getUserIdFromToken(String token) {
+
         Claims claims = Jwts.parser()
                 .verifyWith(getSecretKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+
         return Long.valueOf(claims.getSubject());
     }
 
